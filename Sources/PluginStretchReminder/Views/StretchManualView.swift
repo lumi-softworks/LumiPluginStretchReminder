@@ -83,7 +83,7 @@ struct StretchManualView: View {
 
                     Spacer()
 
-                    ForEach([L("%lld min", 30), L("%lld hr", 1), L("%lld hr", 2)], id: \.self) { title in
+                    ForEach([L("%lld min", 30), L("%lld hr", 1)], id: \.self) { title in
                         Text(title)
                             .font(.system(size: 9))
                             .padding(.horizontal, 7)

@@ -276,7 +276,6 @@ extension StretchReminderManager {
     static let pinnedIntervals: [IntervalOption] = [
         .minutes(30),
         .hours(1),
-        .hours(2),
     ]
 
     /// 拉伸提醒的默认间隔。
