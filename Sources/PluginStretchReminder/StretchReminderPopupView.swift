@@ -3,18 +3,28 @@ import SwiftUI
 public struct StretchReminderPopupView: View {
     @State private var manager = StretchReminderManager.shared
 
-    public init() {}
+    let configuration: StretchReminderConfiguration
+
+    public init(configuration: StretchReminderConfiguration) {
+        self.configuration = configuration
+    }
 
     public var body: some View {
         VStack(spacing: 0) {
-            HStack {
+            // Header、间隔选择器与开始按钮同一行：左侧插件名，右侧常用 chip、
+            // overflow 下拉与开始按钮；不再单列「间隔」小标题。
+            HStack(spacing: 4) {
                 Image(systemName: "figure.stand")
                     .font(.system(size: 11))
                     .foregroundColor(.orange)
                 Text("Stretch", tableName: "StretchReminder", bundle: .module)
                     .font(.system(size: 11, weight: .semibold))
                     .foregroundColor(.primary)
+
                 Spacer()
+
+                StretchIntervalPicker(configuration: configuration)
+
                 StretchReminderControls()
             }
             .padding(.horizontal, 12)
@@ -28,15 +38,6 @@ public struct StretchReminderPopupView: View {
                     .padding(.horizontal, 12)
                     .padding(.top, 4)
                 StretchReminderStatusInfo()
-            }
-            Divider().padding(.horizontal, 12).padding(.vertical, 4)
-            VStack(alignment: .leading, spacing: 4) {
-                Text("Interval", tableName: "StretchReminder", bundle: .module)
-                    .font(.system(size: 9))
-                    .foregroundColor(.secondary)
-                    .padding(.horizontal, 12)
-                    .padding(.top, 4)
-                StretchIntervalPicker()
             }
         }
         .padding(.bottom, 8)

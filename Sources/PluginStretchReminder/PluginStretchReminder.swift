@@ -101,7 +101,7 @@ public final class PluginStretchReminder: SuperPlugin {
             order: order,
             ownerPluginID: id
         ) {
-            StretchReminderPopupView()
+            StretchReminderPopupView(configuration: self.configuration)
         })
     }
 
